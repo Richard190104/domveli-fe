@@ -862,6 +862,7 @@ import { loadConfig } from './domveli-config-loader.js?v=1';
         const imageLink = copy.querySelector('a.image');
         const prices = copy.querySelector('.prices');
         if (imageLink && !imageLink.querySelector('.dv-set-discount')) {
+          imageLink.style.position = 'relative';
           imageLink.appendChild(node('span', 'dv-set-discount', 'AKCIA'));
         }
         if (prices && !prices.querySelector('.dv-set-old-price, .price-standard')) {
