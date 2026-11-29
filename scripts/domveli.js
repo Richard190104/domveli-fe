@@ -847,6 +847,27 @@ import { loadConfig } from './domveli-config-loader.js?v=1';
       copy.removeAttribute('style');
       copy.removeAttribute('aria-hidden');
       copy.removeAttribute('tabindex');
+      // Akciové ceny na hlavnej stránke zdieľajú rovnaké údaje ako Obľúbené.
+      const productUrl = copy.querySelector('a.image')?.getAttribute('href');
+      const offer = (DOMVELI_CONFIG.favorites?.products || []).find(
+        item => item.url === productUrl && item.discount === 'AKCIA'
+      );
+      const currentPrice = Number(
+        copy.querySelector('[data-micro-price]')?.dataset.microPrice
+      );
+      const configuredPrice = Number(String(offer?.price || '').replace(/[^0-9,.-]/g, '').replace(',', '.'));
+      const oldPrice = Number(String(offer?.oldPrice || '').replace(/[^0-9,.-]/g, '').replace(',', '.'));
+
+      if (offer && Math.abs(currentPrice - configuredPrice) < 0.005 && oldPrice > currentPrice) {
+        const imageLink = copy.querySelector('a.image');
+        const prices = copy.querySelector('.prices');
+        if (imageLink && !imageLink.querySelector('.dv-set-discount')) {
+          imageLink.appendChild(node('span', 'dv-set-discount', 'AKCIA'));
+        }
+        if (prices && !prices.querySelector('.dv-set-old-price, .price-standard')) {
+          prices.appendChild(node('del', 'dv-set-old-price', offer.oldPrice));
+        }
+      }
       grid.appendChild(copy);
     });
 
