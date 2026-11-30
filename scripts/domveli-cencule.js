@@ -24,7 +24,7 @@
         if (!n) return;
         const m = counts.reduce((a, c, i) => a + c * items[i].m, 0);
         const price = counts.reduce((a, c, i) => a + c * items[i].price, 0);
-        const ls = counts.some((c, i) => c > items[i].stock) ? 1 : 0;
+        const ls = counts.some((c, i) => c > 0 && !canSupply(items[i], c)) ? 1 : 0;
         out.push({ counts: counts.slice(), m: Math.round(m * 10) / 10, price: Math.round(price * 100) / 100, n, ls, diff: Math.round((m - L) * 10) / 10 });
         return;
       }
@@ -40,6 +40,9 @@
     };
     rec(0, []);
     return out;
+  }
+  function canSupply(item, qty) {
+    return qty <= item.stock || item.supplierOrderable === true;
   }
   const byCost = (a, b) => a.ls - b.ls || a.price - b.price || a.n - b.n || Math.abs(a.diff) - Math.abs(b.diff);
 
@@ -62,7 +65,7 @@
     const deco = c => c && Object.assign({}, c, {
       lines: c.counts.map((q, i) => ({ item: items[i], qty: q })).filter(l => l.qty > 0),
       chains: Math.ceil(c.n / MAX_CHAIN),
-      lowStock: c.counts.some((q, i) => q > items[i].stock)
+      lowStock: c.counts.some((q, i) => q > 0 && !canSupply(items[i], q))
     });
     return { main: deco(main), alt: deco(alt) };
   }
@@ -71,23 +74,35 @@
   const TTL = 10 * 60 * 1000;
   const live = {};
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function supplierAvailability(doc) {
+    const form = doc.querySelector('#product-detail-form');
+    const text = (form && form.querySelector('.detail-parameters .availability-label')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const supplierWeek = /^Skladom u dodávateľa\b/i.test(text) && /do týždňa/i.test(text);
+    return {
+      supplierWeek,
+      supplierOrderable: supplierWeek && !!form?.querySelector('.add-to-cart-button:not([disabled])')
+    };
+  }
   function parse(html, code) {
     const out = {};
     const q = new RegExp('"code":\\s*"' + esc(code) + '"[\\s\\S]{0,200}?"quantity":\\s*"(-?[\\d.]+)"').exec(html);
     if (q) out.stock = Math.max(0, Math.floor(parseFloat(q[1]) || 0));
     const p = /itemprop="price"\s+content="([\d.]+)"/.exec(html);
     if (p) out.price = parseFloat(p[1]);
+    Object.assign(out, supplierAvailability(new DOMParser().parseFromString(html, 'text/html')));
     return out;
   }
   function fromCache(code) {
     try {
-      const c = JSON.parse(sessionStorage.getItem('dvcc:' + code) || 'null');
+      const c = JSON.parse(sessionStorage.getItem('dvcc:v2:' + code) || 'null');
       if (c && Date.now() - c.t < TTL) return c;
     } catch (e) {}
     return null;
   }
   function apply(item, d) {
     if (typeof d.stock === 'number') item.stock = d.stock;
+    if (typeof d.supplierWeek === 'boolean') item.supplierWeek = d.supplierWeek;
+    if (typeof d.supplierOrderable === 'boolean') item.supplierOrderable = d.supplierOrderable;
     if (typeof d.price === 'number' && d.price > 0) item.price = d.price;
   }
   function loadFamily(fam) {
@@ -100,7 +115,7 @@
         .then(html => {
           const d = parse(html, item.code);
           apply(item, d);
-          try { sessionStorage.setItem('dvcc:' + item.code, JSON.stringify(Object.assign({ t: Date.now() }, d))); } catch (e) {}
+          try { sessionStorage.setItem('dvcc:v2:' + item.code, JSON.stringify(Object.assign({ t: Date.now() }, d))); } catch (e) {}
         })
         .catch(() => {}));
     }));
@@ -112,7 +127,10 @@
   if (curCode && SH.product.codes) {
     const it = DATA.flatMap(f => f.items).find(i => i.code === curCode);
     const c = SH.product.codes.find(x => x.code === curCode);
-    if (it && c && c.quantity != null) { it.stock = Math.max(0, Math.floor(parseFloat(c.quantity) || 0)); live[curCode] = Promise.resolve(); }
+    if (it && c && c.quantity != null) {
+      apply(it, Object.assign({ stock: Math.max(0, Math.floor(parseFloat(c.quantity) || 0)) }, supplierAvailability(document)));
+      live[curCode] = Promise.resolve();
+    }
   }
 
   // ---- UI
@@ -222,7 +240,7 @@
 
     let html = `<ul class="dv-cc__items">${c.lines.map(l => {
       const s = l.item.stock;
-      const av = s >= l.qty ? `<span class="dv-cc__ok">Skladom</span> (${s} ks)` : s > 0 ? `<span class="dv-cc__no">Skladom len ${s} ks</span>` : '<span class="dv-cc__no">Nie je skladom</span>';
+      const av = s >= l.qty ? `<span class="dv-cc__ok">Skladom</span> (${s} ks)` : l.item.supplierWeek ? '<span class="dv-cc__ok">Do týždňa</span>' : s > 0 ? `<span class="dv-cc__no">Skladom len ${s} ks</span>` : '<span class="dv-cc__no">Nie je skladom</span>';
       return `<li><img src="${IMG + l.item.img}" alt="" loading="lazy" width="72" height="54"><div class="dv-cc__tx"><a href="${l.item.path}">${l.qty}× ${h(fam.name)}, ${num(l.item.m)} m, ${l.item.led} LED</a><div class="dv-cc__av">${loading ? 'Overujem dostupnosť…' : av} · ${l.item.code}</div></div><span class="dv-cc__p">${eur(l.qty * l.item.price)}</span></li>`;
     }).join('')}</ul>`;
     html += `<div class="dv-cc__total"><span>Spolu ${c.n} ${sady(c.n)}</span><span class="dv-cc__price">${eur(c.price)}</span></div>`;
@@ -232,7 +250,10 @@
     else if (c.n > 1) notes.push('Všetky sady prepojíte za sebou a zapojíte do jednej zásuvky.');
     if (d < 0) notes.push(`Na posledných ${num(-d)} m cencúle nebudú.`);
     if (d > 1) notes.push(`Zostava je o ${num(d)} m dlhšia, presah môžete zaviesť za roh alebo na bok domu.`);
-    if (!loading && c.lowStock && !showOpt) notes.push('<span class="dv-cc__no">Tento typ nemáme skladom v potrebnom množstve.</span>');
+    if (!loading && c.lines.some(l => l.qty > l.item.stock && l.item.supplierWeek)) {
+      notes.push('Časť zostavy je skladom u dodávateľa – do týždňa u vás.');
+    }
+    if (!loading && c.lowStock && !showOpt && !c.lines.every(l => l.qty <= l.item.stock || l.item.supplierWeek)) notes.push('<span class="dv-cc__no">Tento typ nemáme skladom v potrebnom množstve.</span>');
     if (notes.length) html += `<div class="dv-cc__note">${notes.join(' ')}</div>`;
 
     if (!loading && optDiffers) html += showOpt
@@ -246,7 +267,7 @@
     $('.dv-cc__res').innerHTML = html;
 
     cta.disabled = loading || c.lowStock;
-    cta.textContent = loading ? 'Overujem dostupnosť…' : c.lowStock ? 'Zostava nie je skladom' : 'Pridať celú zostavu do košíka';
+    cta.textContent = loading ? 'Overujem dostupnosť…' : c.lowStock ? (c.lines.every(l => l.qty <= l.item.stock || l.item.supplierWeek) ? 'Do týždňa' : 'Zostava nie je skladom') : 'Pridať celú zostavu do košíka';
     $('.dv-cc__msg').textContent = '';
   }
 
