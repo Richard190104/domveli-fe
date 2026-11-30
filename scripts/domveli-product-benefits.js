@@ -58,7 +58,7 @@
         return;
       }
 
-      const anchor = document.querySelector('.p-detail .p-short-description') || form;
+      const anchor = form.querySelector('.p-to-cart-block') || form;
       if (!banner) {
         banner = document.createElement('div');
         banner.className = 'dv-supplier-stock';
