@@ -1,6 +1,58 @@
 
 /* DOMVELI | Product detail | v1.0 */
 
+/* DOMVELI | Výrazná dostupnosť u dodávateľa nad krátkym popisom */
+body.type-product .p-detail .dv-supplier-stock {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 20px 0;
+  padding: 20px 24px;
+  border: 1px solid #e9dfd2;
+  border-left: 5px solid #b98b4d;
+  background: #faf7f2;
+  color: #30251d;
+}
+body.type-product .p-detail .dv-supplier-stock svg {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  margin-top: 2px;
+  color: #9c7038;
+}
+body.type-product .p-detail .dv-supplier-stock circle { fill: #faf7f2; }
+body.type-product .p-detail .dv-supplier-stock > div { min-width: 0; }
+body.type-product .p-detail .dv-supplier-stock strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+body.type-product .p-detail .dv-supplier-stock p {
+  margin: 7px 0 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #554a40;
+}
+body.type-product .p-detail .dv-supplier-stock p[hidden],
+body.type-product .p-detail .detail-parameters tr.dv-supplier-stock-source {
+  display: none;
+}
+@media (max-width: 480px) {
+  body.type-product .p-detail .dv-supplier-stock { padding: 16px; gap: 12px; }
+  body.type-product .p-detail .dv-supplier-stock strong { font-size: 21px; }
+  body.type-product .p-detail .dv-supplier-stock p { font-size: 17px; }
+  body.type-product .p-detail .dv-supplier-stock svg {
+    width: 25px;
+    height: 25px;
+    flex-basis: 25px;
+  }
+}
+
+
 body.type-product {
   --dv-gold: #b98b4d;
   --dv-gold-dark: #9c7038;
