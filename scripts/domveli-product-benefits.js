@@ -39,7 +39,7 @@
   }
 
 
-  // Zvýraznenie aktuálnej dostupnosti u dodávateľa nad popisom produktu.
+  // Zvýraznenie aktuálnej dostupnosti u dodávateľa pod popisom, nad nákupným panelom.
   function initSupplierStock() {
     const form = document.querySelector('#product-detail-form');
     if (!form) return;
