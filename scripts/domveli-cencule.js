@@ -7,7 +7,7 @@
   if (window.__domveliCencule) return;
   window.__domveliCencule = true;
 
-  const DATA = [{"id":"tb8","name":"Teplá biela","sub":"8 svetelných režimov","items":[{"code":"CL0201","m":8,"led":200,"price":26.9,"stock":5,"path":"/vianocne-led-cencule-200-led-8-m-tepla-biela/","img":"237_vianocne-led-cencule-200-led--8-m--tepla-biela---svetelna-dekoracia-na-odkvapy-domu.jpg"},{"code":"CL0301","m":12,"led":300,"price":34.9,"stock":3,"path":"/vianocne-led-cencule-12m-300-led-tepla-biela/","img":"584-15_vianocne-led-cencule-springos-cl0301---300-led--12-m--tepla-biela--vonkajsie-vianocne-osvetlenie-ip44.png"},{"code":"CL0501","m":20,"led":500,"price":52.9,"stock":3,"path":"/vianocne-led-cencule-20m-500-led-tepla-biela/","img":"581-64_vianocne-led-cencule-springos-cl0501---500-led--20-m--tepla-biela--vonkajsie-vianocne-osvetlenie-ip44.png"}]},{"id":"sb8","name":"Studená biela","sub":"8 svetelných režimov","items":[{"code":"CL0200","m":8,"led":200,"price":26.9,"stock":4,"path":"/vianocne-led-cencule-200-led-8-m-studena-biela/","img":"240_vianocne-led-cencule-200-led--8-m--studena-biela---vonkajsie-osvetlenie-strechy-domu.jpg"}]},{"id":"tbf","name":"Teplá biela + FLASH","sub":"blikajúce efekty, časovač","items":[{"code":"CL0331","m":12,"led":300,"price":34.9,"stock":3,"path":"/vianocne-led-cencule-300-led-12-m-tepla-biela-flash/","img":"222_vianocne-led-cencule-300-led--12-m--tepla-biela-s-flash-efektom---osvetlenie-domu.png"},{"code":"CL0531","m":21.5,"led":500,"price":52.9,"stock":2,"path":"/vianocne-led-cencule-500-led-21-5-m-tepla-biela-flash/","img":"45-7_led-cencule.jpg"}]},{"id":"sbf","name":"Studená biela + FLASH","sub":"blikajúce efekty, časovač","items":[{"code":"CL0330","m":13,"led":300,"price":34.9,"stock":2,"path":"/vianocne-led-cencule-300-led-13-m-studena-biela-flash/","img":"225_vianocne-led-cencule-300-led--13-m--studena-biela-s-flash-efektom---dekoracia-odkvapov-domu.jpg"},{"code":"CL0530","m":20,"led":500,"price":52.9,"stock":3,"path":"/vianocne-led-cencule-500-led-20-m-studena-biela-casovac/","img":"48-2_vianocne-led-cencule-500-led--20-m--studena-biela-s-flash-efektom---vonkajsie-osvetlenie-domu.jpg"}]},{"id":"tsb","name":"Teplá + studená biela","sub":"prepínanie farby, ovládač","items":[{"code":"CL0332","m":12,"led":300,"price":34.9,"stock":2,"path":"/vianocne-led-cencule-300-led-12-m-tepla-studena-biela-ovladac/","img":"231-1_vianocne-led-cencule-300-led--12-m--tepla-a-studena-biela---svetelna-vyzdoba-strechy-domu.png"},{"code":"CL0532","m":20,"led":500,"price":54.9,"stock":3,"path":"/vianocne-led-cencule-500-led-20-m-tepla-studena-biela/","img":"57_vianocne-led-cencule-500-led--20-m--tepla-a-studena-biela---vianocne-osvetlenie-domu.jpg"}]},{"id":"mcf","name":"Viacfarebné + FLASH","sub":"farebné blikanie","items":[{"code":"CL0319","m":12,"led":300,"price":34.9,"stock":2,"path":"/vianocne-led-cencule-300-led-12-m-viacfarebne-flash/","img":"228_viacfarebne-vianocne-led-cencule-300-led--12-m-s-flash-efektom-na-streche-domu.jpg"},{"code":"CL0519","m":20,"led":500,"price":52.9,"stock":3,"path":"/vianocne-led-cencule-500-led-20-m-viacfarebne-flash/","img":"51-2_viacfarebne-vianocne-cencule-500-led--20-m-s-flash-efektom---svetelna-dekoracia-domu.jpg"}]},{"id":"mdf","name":"Modré + FLASH","sub":"modré blikanie","items":[{"code":"CL0318","m":12,"led":300,"price":34.9,"stock":0,"path":"/vianocne-led-cencule-300-led-12-m-modre-flash/","img":"234-4_modre-vianocne-led-cencule-300-led--12-m--s-flash-efektom-na-streche-domu.jpg"},{"code":"CL0518","m":20,"led":500,"price":52.9,"stock":0,"path":"/vianocne-led-cencule-500-led-20-m-modre-flash/","img":"54-3_modre-vianocne-led-cencule-500-led--20-m-s-flash-efektom---vianocne-osvetlenie-strechy.png"}]}];
+  const DATA = [{"id":"tb8","name":"Teplá biela","sub":"8 svetelných režimov","items":[{"code":"CL0201","m":8,"led":200,"price":26.9,"stock":5,"path":"/vianocne-led-cencule-200-led-8-m-tepla-biela/","img":"237_vianocne-led-cencule-200-led--8-m--tepla-biela---svetelna-dekoracia-na-odkvapy-domu.jpg"},{"code":"CL0301","m":12,"led":300,"price":34.9,"stock":3,"path":"/vianocne-led-cencule-12m-300-led-tepla-biela/","img":"584-15_vianocne-led-cencule-springos-cl0301---300-led--12-m--tepla-biela--vonkajsie-vianocne-osvetlenie-ip44.png"},{"code":"CL0501","m":20,"led":500,"price":49.9,"stock":3,"path":"/vianocne-led-cencule-20m-500-led-tepla-biela/","img":"581-64_vianocne-led-cencule-springos-cl0501---500-led--20-m--tepla-biela--vonkajsie-vianocne-osvetlenie-ip44.png"}]},{"id":"sb8","name":"Studená biela","sub":"8 svetelných režimov","items":[{"code":"CL0200","m":8,"led":200,"price":26.9,"stock":4,"path":"/vianocne-led-cencule-200-led-8-m-studena-biela/","img":"240_vianocne-led-cencule-200-led--8-m--studena-biela---vonkajsie-osvetlenie-strechy-domu.jpg"}]},{"id":"tbf","name":"Teplá biela + FLASH","sub":"blikajúce efekty, časovač","items":[{"code":"CL0331","m":12,"led":300,"price":34.9,"stock":3,"path":"/vianocne-led-cencule-300-led-12-m-tepla-biela-flash/","img":"222_vianocne-led-cencule-300-led--12-m--tepla-biela-s-flash-efektom---osvetlenie-domu.png"},{"code":"CL0531","m":21.5,"led":500,"price":51.9,"stock":2,"path":"/vianocne-led-cencule-500-led-21-5-m-tepla-biela-flash/","img":"45-7_led-cencule.jpg"}]},{"id":"sbf","name":"Studená biela + FLASH","sub":"blikajúce efekty, časovač","items":[{"code":"CL0330","m":13,"led":300,"price":34.9,"stock":2,"path":"/vianocne-led-cencule-300-led-13-m-studena-biela-flash/","img":"225_vianocne-led-cencule-300-led--13-m--studena-biela-s-flash-efektom---dekoracia-odkvapov-domu.jpg"},{"code":"CL0530","m":20,"led":500,"price":51.9,"stock":3,"path":"/vianocne-led-cencule-500-led-20-m-studena-biela-casovac/","img":"48-2_vianocne-led-cencule-500-led--20-m--studena-biela-s-flash-efektom---vonkajsie-osvetlenie-domu.jpg"}]},{"id":"tsb","name":"Teplá + studená biela","sub":"prepínanie farby, ovládač","items":[{"code":"CL0332","m":12,"led":300,"price":34.9,"stock":2,"path":"/vianocne-led-cencule-300-led-12-m-tepla-studena-biela-ovladac/","img":"231-1_vianocne-led-cencule-300-led--12-m--tepla-a-studena-biela---svetelna-vyzdoba-strechy-domu.png"},{"code":"CL0532","m":20,"led":500,"price":51.9,"stock":3,"path":"/vianocne-led-cencule-500-led-20-m-tepla-studena-biela/","img":"57_vianocne-led-cencule-500-led--20-m--tepla-a-studena-biela---vianocne-osvetlenie-domu.jpg"}]},{"id":"mcf","name":"Viacfarebné + FLASH","sub":"farebné blikanie","items":[{"code":"CL0319","m":12,"led":300,"price":34.9,"stock":2,"path":"/vianocne-led-cencule-300-led-12-m-viacfarebne-flash/","img":"228_viacfarebne-vianocne-led-cencule-300-led--12-m-s-flash-efektom-na-streche-domu.jpg"},{"code":"CL0519","m":20,"led":500,"price":51.9,"stock":3,"path":"/vianocne-led-cencule-500-led-20-m-viacfarebne-flash/","img":"51-2_viacfarebne-vianocne-cencule-500-led--20-m-s-flash-efektom---svetelna-dekoracia-domu.jpg"}]},{"id":"mdf","name":"Modré + FLASH","sub":"modré blikanie","items":[{"code":"CL0318","m":12,"led":300,"price":34.9,"stock":0,"path":"/vianocne-led-cencule-300-led-12-m-modre-flash/","img":"234-4_modre-vianocne-led-cencule-300-led--12-m--s-flash-efektom-na-streche-domu.jpg"},{"code":"CL0518","m":20,"led":500,"price":51.9,"stock":0,"path":"/vianocne-led-cencule-500-led-20-m-modre-flash/","img":"54-3_modre-vianocne-led-cencule-500-led--20-m-s-flash-efektom---vianocne-osvetlenie-strechy.png"}]}];
   const IMG = 'https://cdn.myshoptet.com/usr/www.domveli.sk/user/shop/related/';
 
   // ---- pravidlá
@@ -87,14 +87,15 @@
     const out = {};
     const q = new RegExp('"code":\\s*"' + esc(code) + '"[\\s\\S]{0,200}?"quantity":\\s*"(-?[\\d.]+)"').exec(html);
     if (q) out.stock = Math.max(0, Math.floor(parseFloat(q[1]) || 0));
-    const p = /itemprop="price"\s+content="([\d.]+)"/.exec(html);
-    if (p) out.price = parseFloat(p[1]);
-    Object.assign(out, supplierAvailability(new DOMParser().parseFromString(html, 'text/html')));
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const price = Number(doc.querySelector('meta[itemprop="price"]')?.content);
+    if (Number.isFinite(price) && price > 0) out.price = price;
+    Object.assign(out, supplierAvailability(doc));
     return out;
   }
   function fromCache(code) {
     try {
-      const c = JSON.parse(sessionStorage.getItem('dvcc:v2:' + code) || 'null');
+      const c = JSON.parse(sessionStorage.getItem('dvcc:v3:' + code) || 'null');
       if (c && Date.now() - c.t < TTL) return c;
     } catch (e) {}
     return null;
@@ -115,7 +116,7 @@
         .then(html => {
           const d = parse(html, item.code);
           apply(item, d);
-          try { sessionStorage.setItem('dvcc:v2:' + item.code, JSON.stringify(Object.assign({ t: Date.now() }, d))); } catch (e) {}
+          try { sessionStorage.setItem('dvcc:v3:' + item.code, JSON.stringify(Object.assign({ t: Date.now() }, d))); } catch (e) {}
         })
         .catch(() => {}));
     }));
@@ -129,7 +130,7 @@
     const c = SH.product.codes.find(x => x.code === curCode);
     if (it && c && c.quantity != null) {
       apply(it, Object.assign({ stock: Math.max(0, Math.floor(parseFloat(c.quantity) || 0)) }, supplierAvailability(document)));
-      live[curCode] = Promise.resolve();
+      // Aj aktuálny produkt overíme cez loadFamily vrátane živej ceny.
     }
   }
 
@@ -240,7 +241,7 @@
 
     let html = `<ul class="dv-cc__items">${c.lines.map(l => {
       const s = l.item.stock;
-      const av = s >= l.qty ? `<span class="dv-cc__ok">Skladom</span> (${s} ks)` : l.item.supplierWeek ? '<span class="dv-cc__ok">Do týždňa</span>' : s > 0 ? `<span class="dv-cc__no">Skladom len ${s} ks</span>` : '<span class="dv-cc__no">Nie je skladom</span>';
+      const av = s >= l.qty ? `<span class="dv-cc__ok">Skladom</span> (${s} ks)` : l.item.supplierWeek ? '<span class="dv-cc__ok">Do týždňa u vás</span>' : s > 0 ? `<span class="dv-cc__no">Skladom len ${s} ks</span>` : '<span class="dv-cc__no">Nie je skladom</span>';
       return `<li><img src="${IMG + l.item.img}" alt="" loading="lazy" width="72" height="54"><div class="dv-cc__tx"><a href="${l.item.path}">${l.qty}× ${h(fam.name)}, ${num(l.item.m)} m, ${l.item.led} LED</a><div class="dv-cc__av">${loading ? 'Overujem dostupnosť…' : av} · ${l.item.code}</div></div><span class="dv-cc__p">${eur(l.qty * l.item.price)}</span></li>`;
     }).join('')}</ul>`;
     html += `<div class="dv-cc__total"><span>Spolu ${c.n} ${sady(c.n)}</span><span class="dv-cc__price">${eur(c.price)}</span></div>`;
@@ -267,7 +268,7 @@
     $('.dv-cc__res').innerHTML = html;
 
     cta.disabled = loading || c.lowStock;
-    cta.textContent = loading ? 'Overujem dostupnosť…' : c.lowStock ? (c.lines.every(l => l.qty <= l.item.stock || l.item.supplierWeek) ? 'Do týždňa' : 'Zostava nie je skladom') : 'Pridať celú zostavu do košíka';
+    cta.textContent = loading ? 'Overujem dostupnosť…' : c.lowStock ? (c.lines.every(l => l.qty <= l.item.stock || l.item.supplierWeek) ? 'Do týždňa u vás' : 'Zostava nie je skladom') : 'Pridať celú zostavu do košíka';
     $('.dv-cc__msg').textContent = '';
   }
 
