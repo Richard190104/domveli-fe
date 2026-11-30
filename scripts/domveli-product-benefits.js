@@ -47,7 +47,7 @@
     function renderSupplierStock() {
       const label = form.querySelector('.detail-parameters .availability-label');
       const text = label ? label.textContent.replace(/\s+/g, ' ').trim() : '';
-      const match = text.match(/^Skladom u dodávateľa[.\s]*(.*)$/i);
+      const match = text.match(/^Skladom u dodávateľa[.\s–—-]*(.*)$/i);
       let banner = document.querySelector('.dv-supplier-stock');
 
       form.querySelectorAll('.dv-supplier-stock-source').forEach(row => {
