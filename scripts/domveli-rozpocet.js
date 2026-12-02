@@ -212,7 +212,32 @@
     if (prevFocus && prevFocus.focus) prevFocus.focus();
   }
 
+  // Banner na hlavnej stránke: úzka karta vedľa hlavného bannera (3:1), otvorí popup
+  function mountBanner() {
+    const sec = document.querySelector('#domveli-home .dv-promo-banners');
+    if (!sec) return false;
+    if (sec.querySelector('.dv-promo-card--budget')) return true;
+    const card = document.createElement('article');
+    card.className = 'dv-promo-card dv-promo-card--budget';
+    card.innerHTML = `<div class="dv-rzb"><span class="dv-rzb__up">Novinka</span><h2 class="dv-rzb__t">Vianoce na mieru</h2><p class="dv-rzb__d">Zadajte rozpočet a vyberte miesto. Nájdeme vhodné produkty za najlepšiu cenu.</p><div class="dv-rzb__chips">${PRESETS.map(m => `<button type="button" data-rzb-sum="${m}">${m} €</button>`).join('')}</div><button type="button" class="dv-rzb__go">Vypočítať zostavu →</button></div>`;
+    sec.appendChild(card);
+    sec.classList.add('dv-has-budget');
+    card.addEventListener('click', e => {
+      const c = e.target.closest('[data-rzb-sum]');
+      if (c) { open(); setBudget(Number(c.dataset.rzbSum)); return; }
+      if (e.target.closest('.dv-rzb__go')) open();
+    });
+    return true;
+  }
+  function watchBanner() {
+    if (mountBanner()) return;
+    const mo = new MutationObserver(() => { if (mountBanner()) mo.disconnect(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(() => mo.disconnect(), 15000);
+  }
+
   function init() {
+    watchBanner();
     const host = document.getElementById('dv-rozpocet');
     if (!host) return;
     host.innerHTML = `<button type="button" class="dv-rz-trigger"><span class="dv-rz-trigger__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.2a3.2 3.2 0 0 0-2.6-1.2c-1.7 0-3 1.2-3 2.8m0 0c0 1.7 1.3 2.2 3 2.6s3 .9 3 2.6c0 1.6-1.3 2.8-3 2.8a3.4 3.4 0 0 1-2.9-1.4M7.8 12h6.6"/></svg></span><span class="dv-rz-trigger__tx"><b>Vianoce na mieru</b><span>Zadajte rozpočet a vyberte miesto</span></span><i>Vyskúšať</i></button>`;
