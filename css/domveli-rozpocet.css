@@ -1,4 +1,4 @@
-/* DOMVELI | Rozpočet (výzdoba podľa sumy a miesta) | v0.2
+/* DOMVELI | Vianoce na mieru (výzdoba podľa sumy a miesta) | v0.3
    Vzhľad preberá kalkulačku Cencúle na mieru (domveli-cencule.css). */
 
 .dv-rz-trigger,
@@ -12,6 +12,7 @@
   --rz-cta-dark: #b98b4d;
   --rz-ok: #3c840f;
   --rz-warn: #b3261e;
+  --rz-dark: #30251d;
   font-family: Mulish, system-ui, sans-serif;
   color: var(--rz-ink);
   box-sizing: border-box;
@@ -124,3 +125,32 @@ body.dv-rz-open { overflow: hidden; }
   .dv-rz .dv-rz__right { border-left: 0; border-top: 1px solid var(--rz-line); }
   .dv-rz h2.dv-rz__t { font-size: 24px; }
 }
+
+/* v0.3: návrh z Figmy, tmavý pravý panel z palety */
+.dv-rz .dv-rz__calc { display: block; width: 100%; height: 52px; margin-top: 8px; border: 1px solid var(--rz-cta); border-radius: 0; background: #fff; color: #9c7038; font-weight: 700; font-size: 15px; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.dv-rz .dv-rz__calc:hover { background: var(--rz-cta); color: #30241c; }
+.dv-rz .dv-rz__lmsg { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--rz-warn); }
+.dv-rz .dv-rz__lmsg:empty { display: none; }
+
+.dv-rz .dv-rz__right { background: var(--rz-dark); border-left: 0; color: #f4ece1; }
+.dv-rz .dv-rz__right .dv-rz__rl { color: var(--rz-cta); }
+.dv-rz .dv-rz__x { color: #f4ece1; }
+.dv-rz .dv-rz__x:focus-visible { outline-color: #f4ece1; }
+.dv-rz .dv-rz__right a:focus-visible, .dv-rz .dv-rz__right button:focus-visible { outline-color: #f4ece1; }
+.dv-rz .dv-rz__right .dv-rz__items { border-top-color: rgba(244, 236, 225, .18); }
+.dv-rz .dv-rz__right .dv-rz__items li { border-bottom-color: rgba(244, 236, 225, .18); }
+.dv-rz .dv-rz__right .dv-rz__items img { border-color: rgba(244, 236, 225, .18); }
+.dv-rz .dv-rz__right .dv-rz__items a { color: #fffdf9; }
+.dv-rz .dv-rz__right .dv-rz__items a:hover { color: var(--rz-cta); }
+.dv-rz .dv-rz__right .dv-rz__av { color: rgba(244, 236, 225, .65); }
+.dv-rz .dv-rz__right .dv-rz__ok { color: #8fcf6a; }
+.dv-rz .dv-rz__right .dv-rz__p, .dv-rz .dv-rz__right .dv-rz__total, .dv-rz .dv-rz__right .dv-rz__price { color: #fffdf9; }
+.dv-rz .dv-rz__right .dv-rz__empty { border-color: rgba(244, 236, 225, .3); background: transparent; color: rgba(244, 236, 225, .7); }
+.dv-rz .dv-rz__right .dv-rz__empty a { color: var(--rz-cta); }
+.dv-rz .dv-rz__right .dv-rz__note { background: rgba(244, 236, 225, .08); color: #f4ece1; }
+.dv-rz .dv-rz__right .dv-rz__box { border-color: rgba(244, 236, 225, .22); color: #f4ece1; }
+.dv-rz .dv-rz__right .dv-rz__btn { border-color: #f4ece1; background: transparent; color: #f4ece1; }
+.dv-rz .dv-rz__right .dv-rz__btn:hover { background: #f4ece1; color: var(--rz-dark); }
+.dv-rz .dv-rz__right .dv-rz__cta:disabled { background: transparent; border-color: rgba(244, 236, 225, .25); color: rgba(244, 236, 225, .55); }
+.dv-rz .dv-rz__right .dv-rz__msg { color: #ff9b94; }
+@media (max-width: 760px) { .dv-rz .dv-rz__right { border-top: 0; } }
