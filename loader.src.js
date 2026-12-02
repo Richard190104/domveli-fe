@@ -16,7 +16,6 @@
     { css: 'css/domveli-listing.css' },
     { css: 'css/domveli-navbar.css' },
     { css: 'css/domveli-notifications.css' },
-    { css: 'css/domveli-rozpocet.css', when: 'in-index' },
     { css: 'css/domveli-product.css' },
     { css: 'css/domveli.css' },
     { css: 'css/profile.css' },
@@ -39,7 +38,6 @@
     { js: 'scripts/domveli-related.js', when: 'type-product' },
     { js: 'scripts/domveli-cencule.js', when: 'type-product' },
     { js: 'scripts/domveli-cencule.js', when: 'in-index' },
-    { js: 'scripts/domveli-rozpocet.js', when: 'in-index' },
     { js: 'scripts/domveli-blog.js', when: 'in-blog' },
     { js: 'scripts/domveli-empty-cart.js', when: 'in-kosik' }
   ];
