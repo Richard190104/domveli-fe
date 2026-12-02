@@ -167,7 +167,7 @@ body #domveli-home .dv-promo-banners.dv-has-budget .dv-promo-card--budget {
   background: #30251d;
 }
 .dv-promo-card--budget > .dv-promo-image { object-position: 32% 50%; }
-.dv-promo-card--budget .dv-promo-overlay { background: linear-gradient(180deg, rgba(33, 25, 19, .10) 0%, rgba(33, 25, 19, .45) 36%, rgba(33, 25, 19, .93) 100%); }
+.dv-promo-card--budget .dv-promo-overlay { background: linear-gradient(180deg, rgba(0, 0, 0, .40) 0%, rgba(0, 0, 0, .55) 38%, rgba(0, 0, 0, .88) 100%); }
 .dv-rzb { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; padding: 24px 20px; font-family: Mulish, system-ui, sans-serif; color: #f4ece1; box-sizing: border-box; }
 .dv-rzb * { box-sizing: border-box; }
 .dv-rzb__up { display: block; margin-bottom: 8px; color: #e5b878; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
