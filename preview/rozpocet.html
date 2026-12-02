@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rozpočet – náhľad</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/domveli-rozpocet.css">
+<style>body{margin:0;padding:24px;background:#fff;font-family:Mulish,system-ui,sans-serif}</style></head>
+<body>
+<div id="dv-rozpocet"></div>
+<script>
+/* Náhľad bez Shoptetu: simuluje pridanie do košíka */
+window.DomveliCartPopup = { open: function (o) { console.log('popup', JSON.stringify(o)); } };
+window.shoptet = { cartShared: { addToCart: function (o) { console.log('addToCart', o); setTimeout(function () { document.dispatchEvent(new Event('ShoptetCartAddCartItem')); }, 150); } } };
+</script>
+<script src="../scripts/domveli-rozpocet.js"></script>
+</body></html>

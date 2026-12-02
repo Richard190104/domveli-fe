@@ -1,0 +1,70 @@
+/* DOMVELI | Rozpočet (výber výzdoby podľa sumy a miesta) | v0.1 */
+
+.dv-rz {
+  --rz-ink: #30251d;
+  --rz-mute: #786f66;
+  --rz-line: #e9dfd2;
+  --rz-field: #d9ccb9;
+  --rz-soft: #faf7f2;
+  --rz-cta: #c99a56;
+  --rz-cta-dark: #b98b4d;
+  --rz-ok: #3c840f;
+  --rz-warn: #b3261e;
+  font-family: Mulish, system-ui, sans-serif;
+  color: var(--rz-ink);
+  box-sizing: border-box;
+  max-width: 920px;
+  margin: 32px auto;
+  padding: 24px;
+  border: 1px solid var(--rz-line);
+  background: linear-gradient(135deg, #fbf7f1 0%, #f4ece1 100%);
+}
+.dv-rz *, .dv-rz *::before, .dv-rz *::after { box-sizing: border-box; min-width: 0; }
+
+.dv-rz__title { margin: 0 0 4px; font: 700 26px/1.2 'Playfair Display', Georgia, serif; }
+.dv-rz__lead { margin: 0 0 20px; color: var(--rz-mute); font-size: 16px; line-height: 1.45; }
+
+.dv-rz__form { display: grid; gap: 16px; }
+.dv-rz__f { display: grid; gap: 8px; font-size: 14px; font-weight: 700; }
+.dv-rz__inp { display: flex; align-items: center; max-width: 220px; background: #fff; border: 1px solid var(--rz-field); }
+.dv-rz__inp:focus-within { border-color: var(--rz-cta-dark); box-shadow: 0 0 0 2px rgba(201, 154, 86, .25); }
+.dv-rz__sum { flex: 1; width: 100%; padding: 12px 14px; border: 0; background: transparent; font: 700 22px/1 Mulish, system-ui, sans-serif; color: var(--rz-ink); outline: 0; }
+.dv-rz__inp b { padding: 0 14px; font-size: 18px; color: var(--rz-mute); }
+
+.dv-rz__chips, .dv-rz__areas { display: flex; flex-wrap: wrap; gap: 8px; }
+.dv-rz__chips button, .dv-rz__areas button {
+  padding: 10px 16px; border: 1px solid var(--rz-field); background: #fff; color: var(--rz-ink);
+  font: 600 15px/1.2 Mulish, system-ui, sans-serif; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.dv-rz__chips button:hover, .dv-rz__areas button:hover { border-color: var(--rz-cta-dark); }
+.dv-rz__chips button[aria-pressed="true"], .dv-rz__areas button[aria-pressed="true"] { background: var(--rz-ink); border-color: var(--rz-ink); color: #fff; }
+.dv-rz button:focus-visible, .dv-rz a:focus-visible { outline: 2px solid var(--rz-cta-dark); outline-offset: 2px; }
+
+.dv-rz__out { display: grid; gap: 14px; margin-top: 22px; }
+.dv-rz__empty { margin: 0; padding: 16px; background: #fff; border: 1px solid var(--rz-line); line-height: 1.5; }
+.dv-rz__empty a { color: var(--rz-cta-dark); }
+
+.dv-rz__pk { background: #fff; border: 1px solid var(--rz-line); padding: 16px; }
+.dv-rz__pk header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.dv-rz__pk h3 { margin: 0; font: 700 18px/1.25 'Playfair Display', Georgia, serif; }
+.dv-rz__tot { font: 700 22px/1 Mulish, system-ui, sans-serif; white-space: nowrap; }
+.dv-rz__pk ul { list-style: none; margin: 0; padding: 0; }
+.dv-rz__pk li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--rz-line); font-size: 15px; line-height: 1.4; }
+.dv-rz__pk li a { color: var(--rz-ink); text-decoration: none; }
+.dv-rz__pk li a:hover { text-decoration: underline; }
+.dv-rz__pk li span { white-space: nowrap; color: var(--rz-mute); }
+.dv-rz__pk footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 12px; border-top: 1px solid var(--rz-line); }
+.dv-rz__left { color: var(--rz-mute); font-size: 14px; }
+.dv-rz__ship { font-size: 14px; font-weight: 700; color: var(--rz-cta-dark); }
+.dv-rz__ship.is-ok { color: var(--rz-ok); }
+.dv-rz__cta { margin-left: auto; padding: 12px 22px; border: 0; background: var(--rz-cta); color: #fff; font: 700 15px/1 Mulish, system-ui, sans-serif; cursor: pointer; transition: background .2s; }
+.dv-rz__cta:hover:not(:disabled) { background: var(--rz-cta-dark); }
+.dv-rz__cta:disabled { opacity: .6; cursor: default; }
+.dv-rz__msg { margin: 10px 0 0; color: var(--rz-warn); font-size: 14px; }
+
+@media (max-width: 600px) {
+  .dv-rz { margin: 16px 0; padding: 16px; }
+  .dv-rz__title { font-size: 22px; }
+  .dv-rz__cta { width: 100%; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dv-rz * { transition: none !important; } }
