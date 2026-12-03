@@ -95,7 +95,7 @@
   }
   function fromCache(code) {
     try {
-      const c = JSON.parse(sessionStorage.getItem('dvcc:v3:' + code) || 'null');
+      const c = JSON.parse(sessionStorage.getItem('dvcc:v4:' + code) || 'null');
       if (c && Date.now() - c.t < TTL) return c;
     } catch (e) {}
     return null;
