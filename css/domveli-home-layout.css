@@ -1412,3 +1412,7 @@ body #domveli-home .dv-bundles .dv-set-button {
     font-size: 21px;
   }
 }
+
+
+/* Mikulášsky banner: schválená nižšia verzia. */
+body #domveli-home .dv-mikulas{padding:24px 32px 16px}body #domveli-home .dv-mikulas-grid{gap:22px}body #domveli-home .dv-mikulas-kicker{margin-bottom:6px}body #domveli-home .dv-mikulas h2{margin-bottom:8px}body #domveli-home .dv-mikulas-foot{margin-top:16px;padding-top:12px}body #domveli-home .dv-mikulas-codebox span{margin-bottom:6px}body #domveli-home .dv-mikulas-code{padding:9px 10px}body #domveli-home .dv-mikulas-codebox small{margin-top:6px}@media(max-width:850px){body #domveli-home .dv-mikulas-codebox{padding-top:12px}}@media(max-width:480px){body #domveli-home .dv-mikulas{padding:18px 18px 14px}body #domveli-home .dv-mikulas-grid{gap:10px}body #domveli-home .dv-mikulas-discount{font-size:58px}body #domveli-home .dv-mikulas-kicker{margin-bottom:6px}body #domveli-home .dv-mikulas h2{font-size:30px;margin-bottom:6px}body #domveli-home .dv-mikulas-lead{font-size:17px;line-height:1.35}body #domveli-home .dv-mikulas-codebox{padding-top:10px}body #domveli-home .dv-mikulas-codebox small{line-height:1.35}body #domveli-home .dv-mikulas-foot{gap:4px;margin-top:12px;padding-top:10px;line-height:1.35}}
