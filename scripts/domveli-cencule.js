@@ -116,7 +116,7 @@
         .then(html => {
           const d = parse(html, item.code);
           apply(item, d);
-          try { sessionStorage.setItem('dvcc:v3:' + item.code, JSON.stringify(Object.assign({ t: Date.now() }, d))); } catch (e) {}
+          try { sessionStorage.setItem('dvcc:v4:' + item.code, JSON.stringify(Object.assign({ t: Date.now() }, d))); } catch (e) {}
         })
         .catch(() => {}));
     }));
