@@ -1,11 +1,11 @@
-/* DOMVELI | Pásik úplne hore: darček k nákupu nad 80 € | v1.3
+/* DOMVELI | Pásik úplne hore: darček k nákupu nad 80 € | v1.1
    Darček je nastavený v Shoptete (Produkty > Darčeky, produkt „Darček prekvapenie“).
    Počítač: pásik je nad hlavičkou a odroluje sa so stránkou.
    Mobil (hlavička je pevná): pásik je pripevnený nad hlavičkou, po zrolovaní sa schová. */
 (() => {
   'use strict';
 
-  const TEXT = '<b>Darček zadarmo</b> k nákupu nad 80 €<span class="dv-gift-bar__ship"> &nbsp;|&nbsp; Doprava od 3,90 €, nad 80 € zadarmo</span>';
+  const TEXT = '<b>Darček zadarmo</b> k nákupu nad 80 €';
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13"/><path d="M3 12h18M12 8v13"/><path d="M12 8C10 4 6 4 6 6.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg>';
 
   let bar = null;
@@ -75,15 +75,6 @@
     bar.className = 'dv-gift-bar';
     bar.innerHTML = ICON + '<span>' + TEXT + '</span>';
     anchor.insertAdjacentElement('beforebegin', bar);
-
-    // Počítač: ten istý text je aj v tmavom hornom pásiku s odkazmi (samostatný pásik sa schová cez CSS).
-    const topContainer = document.querySelector('.overall-wrapper > .top-navigation-bar .container');
-    if (topContainer && !topContainer.querySelector('.dv-gift-inline')) {
-      const inline = document.createElement('div');
-      inline.className = 'dv-gift-inline';
-      inline.innerHTML = ICON + '<span>' + TEXT + '</span>';
-      topContainer.insertBefore(inline, topContainer.firstChild);
-    }
 
     layout();
     // Prilepené menu (počítač) počíta výšku hlavičky, nech sa prepočíta.

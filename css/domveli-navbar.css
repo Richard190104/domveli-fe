@@ -1458,29 +1458,3 @@ input.btn.btn-primary:focus-visible {
     font-weight: 500 !important;
   }
 }
-
-/* Pásik hore: info o doprave sa na úzkom displeji skryje */
-@media (max-width: 767px) {
-  .dv-gift-bar .dv-gift-bar__ship { display: none; }
-}
-
-/* Počítač: darček a doprava v jednom tmavom pásiku spolu s odkazmi (vkladá domveli-gift-bar.js) */
-@media (min-width: 992px) {
-  .dv-gift-bar { display: none !important; }
-  .overall-wrapper > .top-navigation-bar { min-height: 40px; border: 0 !important; background: #211913 !important; }
-  .top-navigation-bar .container { display: flex !important; align-items: center; gap: 24px; min-height: 40px; }
-  .dv-gift-inline { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; color: #f4ece1; font-size: 13px; white-space: nowrap; }
-  .dv-gift-inline svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #e5b878; stroke-width: 1.6; }
-  .dv-gift-inline b { color: #e5b878; }
-  .top-navigation-bar .top-navigation-menu { order: 2; flex: none; margin-left: auto; }
-  .top-navigation-bar .top-navigation-tools { order: 3; flex: none; }
-  .top-navigation-bar a,
-  .top-navigation-bar .top-nav-button,
-  .top-navigation-bar .top-navigation-menu-trigger { color: #d9cdbd !important; }
-}
-@media (min-width: 992px) and (max-width: 1199px) {
-  .dv-gift-inline .dv-gift-bar__ship { display: none; }
-}
-@media (max-width: 991px) {
-  .dv-gift-inline { display: none; }
-}
