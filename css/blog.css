@@ -315,3 +315,14 @@ body.in-blog .next-prev a.btn.btn-default:focus-visible {
     border-color: var(--dv-button-hover-background, #a7793c) !important;
     color: var(--dv-button-text, #30241c) !important;
 }
+
+/* Blog na mobile: 2-stĺpcový grid, vyššie karty (štvorcová fotka, rámik, tlačidlo dole) */
+@media (max-width: 600px) {
+  body.in-blog #newsWrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+  body.in-blog #newsWrapper .news-item { border: 1px solid #e9dfd2; background: #fff; }
+  body.in-blog #newsWrapper .news-item img { aspect-ratio: 1 / 1; margin-bottom: 0; }
+  body.in-blog #newsWrapper .news-item a:has(> img) { margin-bottom: 0; }
+  body.in-blog #newsWrapper .news-item .description:empty { display: none; }
+  body.in-blog #newsWrapper .news-item > h2 { margin: 0 0 14px; padding: 12px 12px 0; font-size: 15px; line-height: 1.3; }
+  body.in-blog #newsWrapper .dv-blog-readmore { align-self: stretch; width: calc(100% - 24px); min-height: 40px; margin: auto 12px 12px; padding: 8px 10px; font-size: 12px; }
+}
