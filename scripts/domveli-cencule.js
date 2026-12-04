@@ -357,18 +357,15 @@
   function toast() {
     // len na hlavnej stránke
     if (!document.body.classList.contains('in-index')) return;
+    if (window.innerWidth < 768) return; // na mobile sa lišta nezobrazuje
     try { if (localStorage.getItem(TOAST_KEY)) return; } catch (e) { return; }
 
     const el = document.createElement('aside');
     el.className = 'dv-cc-toast';
     el.setAttribute('aria-label', 'Cencúle na mieru');
     el.innerHTML =
-      '<div class="dv-cc-toast__img"><img src="https://richard190104.github.io/domveli-be/images/svetelne-zavesy.webp" alt="" width="380" height="170" loading="lazy">' +
-      '<span class="dv-cc-toast__badge">Novinka</span></div>' +
-      '<div class="dv-cc-toast__tx"><span class="dv-cc-toast__k">Cencúle na mieru</span>' +
-      '<strong>Presne na dĺžku vašej strechy</strong>' +
-      '<p>Zadajte metre a zostavu z prepojiteľných sád aj s cenou vyrátame za vás.</p>' +
-      '<button type="button" class="dv-cc-toast__go">Vypočítať zostavu <span aria-hidden="true">→</span></button></div>' +
+      '<div class="dv-cc-toast__tx"><span class="dv-cc-toast__k">Novinka</span><strong>Cencúle na mieru</strong></div>' +
+      '<button type="button" class="dv-cc-toast__go">Vypočítať</button>' +
       '<button type="button" class="dv-cc-toast__x" aria-label="Zavrieť a viac nezobrazovať">×</button>';
     document.body.appendChild(el);
 

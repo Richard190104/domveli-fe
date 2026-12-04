@@ -300,3 +300,37 @@ body.dv-cc-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .dv-cc-toast, .dv-cc-toast.is-in { transition: opacity .2s ease; transform: translate(0, -50%); }
 }
+
+/* Ponuka kalkulačky: malá lišta vpravo dole (v2) */
+.dv-cc-toast {
+  top: auto;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(340px, calc(100vw - 40px));
+  box-sizing: border-box;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid #e9dfd2;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(33, 25, 19, .18);
+  transform: translateY(24px);
+}
+.dv-cc-toast.is-in { transform: translateY(0); }
+.dv-cc-toast__tx { flex: 1; padding: 0; }
+.dv-cc-toast__k { margin: 0; color: #8a5f2b; }
+.dv-cc-toast strong { margin-top: 2px; font: 600 15px/1.2 "Noto Serif", Georgia, serif; }
+.dv-cc-toast__go {
+  width: auto;
+  height: 40px;
+  padding: 0 14px;
+  background: linear-gradient(135deg, #d5ac71, #ae7d42);
+  color: #fff;
+  font: 800 12px/1 Mulish, system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.dv-cc-toast__go:hover { background: linear-gradient(135deg, #ae7d42, #ae7d42); }
+.dv-cc-toast__x { position: static; width: 32px; height: 32px; background: transparent; color: #30251d; }
+.dv-cc-toast__x:hover { background: #f1e8da; }

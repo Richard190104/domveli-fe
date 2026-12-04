@@ -1458,3 +1458,8 @@ input.btn.btn-primary:focus-visible {
     font-weight: 500 !important;
   }
 }
+
+/* Pásik hore: info o doprave sa na úzkom displeji skryje */
+@media (max-width: 767px) {
+  .dv-gift-bar .dv-gift-bar__ship { display: none; }
+}
