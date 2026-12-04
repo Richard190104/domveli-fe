@@ -1417,3 +1417,16 @@ body #domveli-home .dv-promo-banners.dv-has-mikulas .dv-promo-card--mikulas {
   body #domveli-home .dv-blog-card-title { margin: 0; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   body #domveli-home .dv-blog-excerpt { display: none; }
 }
+
+/* Magazín na mobile: kompaktnejšia hlavička, tlačidlo a šípky v jednom riadku, články vyššie */
+@media (max-width: 600px) {
+  body #domveli-home .dv-blog { gap: 16px; padding-top: 30px; padding-bottom: 36px; }
+  body #domveli-home .dv-blog-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
+  body #domveli-home .dv-blog-intro > .dv-kicker,
+  body #domveli-home .dv-blog-intro > .dv-blog-heading,
+  body #domveli-home .dv-blog-intro > .dv-blog-description { flex: 0 0 100%; }
+  body #domveli-home .dv-blog-heading { margin: 6px 0 8px; font-size: 26px; line-height: 1.15; }
+  body #domveli-home .dv-blog-description { margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
+  body #domveli-home .dv-blog-all { margin: 0; height: 44px; padding: 0 16px; font-size: 13px; }
+  body #domveli-home .dv-blog-intro .dv-blog-controls { margin: 0; }
+}
