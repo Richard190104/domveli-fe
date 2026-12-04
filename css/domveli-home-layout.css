@@ -1406,3 +1406,14 @@ body #domveli-home .dv-promo-banners.dv-has-mikulas .dv-promo-card--mikulas {
   body #domveli-home .dv-promo-banners.dv-has-mikulas .dv-promo-card--mikulas { grid-column: 1; grid-row: 2; }
 }
 @media (max-width: 480px) { body #domveli-home .dv-promo-banners.dv-has-mikulas { grid-template-rows: 350px auto; } }
+
+/* Magazín na mobile: celá fotka článku (2:1) s popiskom, vidno aj ďalší článok */
+@media (max-width: 600px) {
+  body #domveli-home .dv-blog-articles { gap: 12px; padding-bottom: 4px; }
+  body #domveli-home .dv-blog-articles > .dv-blog-card { flex: 0 0 86%; width: 86%; border: 1px solid #e9dfd2; background: #fff; }
+  body #domveli-home .dv-blog-image-link { aspect-ratio: 2 / 1; }
+  body #domveli-home .dv-blog-image { height: 100%; }
+  body #domveli-home .dv-blog-title-link { display: block; padding: 16px 16px 0; }
+  body #domveli-home .dv-blog-card-title { margin: 0; font-size: 17px; line-height: 1.3; }
+  body #domveli-home .dv-blog-excerpt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 8px 16px 18px; font-size: 14px; line-height: 1.5; }
+}
