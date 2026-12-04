@@ -1,4 +1,4 @@
-/* DOMVELI | Pásik úplne hore: darček k nákupu nad 80 € | v1.2
+/* DOMVELI | Pásik úplne hore: darček k nákupu nad 80 € | v1.3
    Darček je nastavený v Shoptete (Produkty > Darčeky, produkt „Darček prekvapenie“).
    Počítač: pásik je nad hlavičkou a odroluje sa so stránkou.
    Mobil (hlavička je pevná): pásik je pripevnený nad hlavičkou, po zrolovaní sa schová. */
@@ -75,6 +75,15 @@
     bar.className = 'dv-gift-bar';
     bar.innerHTML = ICON + '<span>' + TEXT + '</span>';
     anchor.insertAdjacentElement('beforebegin', bar);
+
+    // Počítač: ten istý text je aj v tmavom hornom pásiku s odkazmi (samostatný pásik sa schová cez CSS).
+    const topContainer = document.querySelector('.overall-wrapper > .top-navigation-bar .container');
+    if (topContainer && !topContainer.querySelector('.dv-gift-inline')) {
+      const inline = document.createElement('div');
+      inline.className = 'dv-gift-inline';
+      inline.innerHTML = ICON + '<span>' + TEXT + '</span>';
+      topContainer.insertBefore(inline, topContainer.firstChild);
+    }
 
     layout();
     // Prilepené menu (počítač) počíta výšku hlavičky, nech sa prepočíta.

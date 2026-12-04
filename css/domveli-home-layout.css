@@ -1420,7 +1420,7 @@ body #domveli-home .dv-mikulas{padding:24px 32px 16px}body #domveli-home .dv-mik
 /* Mikuláš: tenký pás (v3) – prepisuje predošlé pravidlá vyššie */
 body #domveli-home .dv-mikulas::before,body #domveli-home .dv-mikulas::after,body #domveli-home .dv-mikulas-realhat,body #domveli-home .dv-mikulas-foot,body #domveli-home .dv-mikulas-codebox span,body #domveli-home .dv-mikulas-codebox small{display:none !important}
 body #domveli-home .dv-mikulas{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px;min-height:52px;max-width:none;padding:10px 20px !important;background:linear-gradient(135deg,#d5ac71,#ae7d42) !important;border:0 !important;color:#211913 !important;overflow:visible}
-@media(min-width:768px){body #domveli-home .dv-mikulas{box-sizing:border-box;width:min(1178px,calc(100% - 48px));margin:12px auto 0 !important}}
+@media(min-width:768px){body #domveli-home .dv-mikulas{box-sizing:border-box;width:100% !important;margin:-20px 0 0 !important}}
 body #domveli-home .dv-mikulas-grid,body #domveli-home .dv-mikulas-grid>div:not([class]){display:contents !important}
 body #domveli-home .dv-mikulas-discount{order:1;font:600 22px/1 Georgia,serif !important;letter-spacing:0 !important;color:#211913 !important}
 body #domveli-home .dv-mikulas h2{order:2;margin:0 !important;font:600 19px/1.2 Georgia,serif !important;color:#211913 !important}
