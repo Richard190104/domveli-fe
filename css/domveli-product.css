@@ -654,3 +654,13 @@ body.type-product .products-alternative .p-bottom > div::after { content: none !
     padding-right: 0 !important;
   }
 }
+
+/* Miniatúry produktu na mobile: posúvanie prstom namiesto šípok */
+@media (max-width: 767px) {
+  body.type-product .p-detail .p-thumbnails { overflow-x: auto !important; overflow-y: hidden; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: none; touch-action: pan-x pan-y; }
+  body.type-product .p-detail .p-thumbnails::-webkit-scrollbar { display: none; }
+  body.type-product .p-detail .p-thumbnails-inner { position: static !important; left: auto !important; width: max-content !important; transform: none !important; }
+  body.type-product .p-detail .p-thumbnails-inner > div { width: max-content !important; display: flex; gap: 8px; }
+  body.type-product .p-detail .p-thumbnails .p-thumbnail { scroll-snap-align: start; flex: 0 0 auto; }
+  body.type-product .p-detail .thumbnail-prev, body.type-product .p-detail .thumbnail-next { display: none !important; }
+}
