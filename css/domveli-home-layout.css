@@ -1387,7 +1387,7 @@ body #domveli-home .dv-promo-banners.dv-has-mikulas .dv-promo-card--mikulas {
   background:
     radial-gradient(circle at 80% 8%, rgba(229, 184, 120, .34) 0, rgba(229, 184, 120, 0) 42%),
     radial-gradient(circle at 12% 40%, rgba(229, 184, 120, .12) 0, rgba(229, 184, 120, 0) 34%),
-    linear-gradient(160deg, #3a2d23 0%, #30251d 48%, #211913 100%);
+    linear-gradient(160deg, #8c2a3b 0%, #6a1a2b 48%, #3d0f1a 100%);
 }
 .dv-mkb { display: flex; flex-direction: column; justify-content: center; width: 100%; padding: 24px 22px; box-sizing: border-box; color: #f4ece1; font-family: Mulish, system-ui, sans-serif; }
 .dv-mkb * { box-sizing: border-box; }
@@ -1398,7 +1398,7 @@ body #domveli-home .dv-promo-banners.dv-has-mikulas .dv-promo-card--mikulas {
 .dv-mkb__code { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; height: 46px; padding: 0 14px; border: 1px dashed #e2bd82; border-radius: 0; background: rgba(255, 255, 255, .06); color: #ffe1ab; font: 800 17px/1 Mulish, system-ui, sans-serif; letter-spacing: .08em; cursor: pointer; transition: background-color .2s; }
 .dv-mkb__code:hover { background: rgba(255, 255, 255, .14); }
 .dv-mkb__code span { color: #f2e8da; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.dv-mkb__f { display: block; margin-top: 12px; color: #d9cdbd; font-size: 12px; line-height: 1.4; }
+.dv-mkb__f { display: block; margin-top: 12px; color: #f0d9cf; font-size: 12px; line-height: 1.4; }
 .dv-mkb button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 767px) {
   body #domveli-home .dv-promo-banners.dv-has-mikulas { grid-template-columns: minmax(0, 1fr); grid-template-rows: 380px auto; height: auto; }
