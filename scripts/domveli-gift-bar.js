@@ -5,7 +5,7 @@
 (() => {
   'use strict';
 
-  const TEXT = '<b>Darček zadarmo</b> k nákupu nad 80 €';
+  const TEXT = '<b>Darček zadarmo</b> k nákupu nad 80 € · <b>Doprava zdarma</b> nad 80 €';
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13"/><path d="M3 12h18M12 8v13"/><path d="M12 8C10 4 6 4 6 6.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg>';
 
   let bar = null;
