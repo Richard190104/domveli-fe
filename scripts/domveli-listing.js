@@ -96,6 +96,41 @@
     return product.querySelector('.p-tools');
   }
 
+  // Akciové ceny cencúľov: pôvodná predajná cena pred zlacnením 8. 12. 2026.
+  const CENCULE_OFFERS = {"CL0200":[27.9,25.9],"CL0201":[27.9,25.9],"CL0332":[34.9,31.9],"CL0331":[34.9,31.9],"CL0301":[34.9,31.9],"CL0319":[34.9,31.9],"CL0330":[34.9,31.9],"CL0501":[49.9,44.9],"CL0518":[51.9,48.9],"CL0519":[51.9,48.9],"CL0531":[51.9,48.9],"CL0530":[51.9,48.9],"CL0532":[51.9,48.9]};
+
+  function renderCenculeOffer(product) {
+    if (!/^\/svetelne-zavesy\/(?:strana-\d+\/)?$/.test(location.pathname)) return;
+    const offer = CENCULE_OFFERS[getCode(product)];
+    const currentPrice = Number(product.querySelector('[data-micro-price]')?.dataset.microPrice);
+    const active = offer && Math.abs(currentPrice - offer[1]) < 0.005 && offer[0] > currentPrice;
+
+    if (!active) {
+      product.querySelectorAll('.dv-cencule-old-price, .dv-cencule-sale-flag').forEach(element => element.remove());
+      product.classList.remove('dv-cencule-sale');
+      return;
+    }
+
+    const prices = product.querySelector('.prices');
+    const media = product.querySelector('.dv-product-media');
+    if (!prices || !media) return;
+
+    product.classList.add('dv-cencule-sale');
+    if (!prices.querySelector('.dv-cencule-old-price, .price-standard')) {
+      const oldPrice = document.createElement('del');
+      oldPrice.className = 'dv-cencule-old-price';
+      oldPrice.textContent = offer[0].toFixed(2).replace('.', ',') + ' €';
+      oldPrice.setAttribute('aria-label', 'Pôvodná cena ' + oldPrice.textContent);
+      prices.prepend(oldPrice);
+    }
+    if (!media.querySelector('.dv-cencule-sale-flag')) {
+      const flag = document.createElement('span');
+      flag.className = 'dv-cencule-sale-flag';
+      flag.textContent = 'AKCIA';
+      media.append(flag);
+    }
+  }
+
   function initCards() {
     document.querySelectorAll(CARD_SELECTOR).forEach(product => {
       // Obrázok dostane vlastný obal.
