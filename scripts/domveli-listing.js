@@ -146,6 +146,8 @@
         }
       }
 
+      renderCenculeOffer(product);
+
       const tools = getTools(product);
       const bottom = product.querySelector('.p-bottom');
 
