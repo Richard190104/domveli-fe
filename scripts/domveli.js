@@ -765,7 +765,7 @@ import { loadConfig } from './domveli-config-loader.js?v=1';
       url: featured.url,
       price: featured.price,
       oldPrice: featured.oldPrice || '',
-      discount: '',
+      discount: featured.discount || '',
       badge: featured.badge || 'TOP VÝBER',
       featured: true
     });
