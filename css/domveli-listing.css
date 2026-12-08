@@ -1,5 +1,33 @@
 /* DOMVELI | Listing kategórií | vyčistené CSS v4.1 */
 
+/* Akciové ceny v kategórii LED cencúle. */
+body.type-category #products .dv-product-media { position: relative; }
+body.type-category #products .dv-cencule-sale-flag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 7px 12px;
+  background: #ad3e32;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  pointer-events: none;
+}
+body.type-category #products .dv-cencule-old-price {
+  display: block;
+  margin-bottom: 4px;
+  color: #888;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+body.type-category #products .dv-cencule-sale .price-final strong {
+  color: #ad3e32 !important;
+}
+
+
 /* Najpredávanejšie */
 
 body .products-top-wrapper { display: none !important; }
