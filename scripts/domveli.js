@@ -587,7 +587,7 @@ import { loadConfig } from './domveli-config-loader.js?v=1';
         const separately = createElement(
           'span',
           'dv-set-separately',
-          'Samostatne '
+          product.discount === 'AKCIA' ? 'Pôvodne ' : 'Samostatne '
         );
 
         separately.appendChild(
