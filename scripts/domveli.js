@@ -587,7 +587,7 @@ import { loadConfig } from './domveli-config-loader.js?v=1';
         const separately = createElement(
           'span',
           'dv-set-separately',
-          'Samostatne '
+          product.discount === 'AKCIA' ? 'Pôvodne ' : 'Samostatne '
         );
 
         separately.appendChild(
@@ -766,7 +766,7 @@ import { loadConfig } from './domveli-config-loader.js?v=1';
       price: featured.price,
       oldPrice: featured.oldPrice || '',
       discount: '',
-      badge: featured.badge || 'TOP VÝBER',
+      badge: featured.discount || featured.badge || 'TOP VÝBER',
       featured: true
     });
 
@@ -849,9 +849,12 @@ import { loadConfig } from './domveli-config-loader.js?v=1';
       copy.removeAttribute('tabindex');
       // Akciové ceny na hlavnej stránke zdieľajú rovnaké údaje ako Obľúbené.
       const productUrl = copy.querySelector('a.image')?.getAttribute('href');
-      const offer = (DOMVELI_CONFIG.favorites?.products || []).find(
-        item => item.url === productUrl && item.discount === 'AKCIA'
-      );
+      const offer = [
+        ...(DOMVELI_CONFIG.favorites?.products || []),
+        ...(DOMVELI_CONFIG.deals?.products || []),
+        ...(DOMVELI_CONFIG.sets?.products || []),
+        DOMVELI_CONFIG.featuredProduct
+      ].find(item => item && item.url === productUrl && item.discount === 'AKCIA');
       const currentPrice = Number(
         copy.querySelector('[data-micro-price]')?.dataset.microPrice
       );
