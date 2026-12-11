@@ -59,7 +59,10 @@
 
     bar.classList.add('is-fixed');
     const wrap = document.querySelector('.overall-wrapper');
-    if (wrap) wrap.style.setProperty('padding-top', bar.offsetHeight + 'px', 'important');
+    // Pri novom banneri rezervujeme aj výšku pevnej mobilnej hlavičky.
+    const deliveryBanner = document.querySelector('#domveli-home .dv-delivery-banner');
+    const headerSpace = deliveryBanner ? h.offsetHeight : 0;
+    if (wrap) wrap.style.setProperty('padding-top', (bar.offsetHeight + headerSpace) + 'px', 'important');
     onScroll();
     // Prilepené menu pri zmene okna maže „top“ hlavičky, preto ešte raz po ňom.
     requestAnimationFrame(onScroll);
